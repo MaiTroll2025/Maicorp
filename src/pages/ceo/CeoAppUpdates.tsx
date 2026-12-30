@@ -10,6 +10,7 @@ interface Platform {
   slug: string
   name: string
   description: string | null
+  website_url: string | null
   maiupdate_url: string | null
   last_sync_at: string | null
   enabled: boolean
@@ -50,7 +51,7 @@ interface AppUpdate {
   created_at: string
 }
 
-type ModalMode = 'app' | 'update' | 'url' | 'preview'
+type ModalMode = 'app' | 'update' | 'platform' | 'url' | 'preview'
 
 export function CeoAppUpdates() {
   const { user } = useAuth()
@@ -62,13 +63,14 @@ export function CeoAppUpdates() {
   const [editApp, setEditApp] = useState<Partial<PlatformApp> | null>(null)
   const [editUpdate, setEditUpdate] = useState<Partial<AppUpdate> | null>(null)
   const [editPlatform, setEditPlatform] = useState<Platform | null>(null)
+  const [platformDraft, setPlatformDraft] = useState<Partial<Platform> | null>(null)
   const [previewData, setPreviewData] = useState<any>(null)
   const [previewLoading, setPreviewLoading] = useState(false)
 
   const load = () => {
     setLoading(true)
     Promise.all([
-      supabase.from('platforms').select('id,slug,name,description,maiupdate_url,last_sync_at,enabled').order('slug'),
+      supabase.from('platforms').select('id,slug,name,description,website_url,maiupdate_url,last_sync_at,enabled').order('slug'),
       supabase.from('platform_apps').select('*').order('created_at', { ascending: false }),
       supabase.from('app_updates').select('*').order('release_time', { ascending: false }),
     ]).then(([p, a, u]) => {
@@ -95,6 +97,53 @@ export function CeoAppUpdates() {
   const openUrlModal = (p: Platform) => {
     setEditPlatform({ ...p })
     setModal('url')
+  }
+
+  const openPlatformModal = (platform?: Platform) => {
+    setPlatformDraft(platform ? { ...platform } : {
+      slug: '',
+      name: '',
+      description: '',
+      website_url: '',
+      maiupdate_url: '',
+      enabled: true,
+    })
+    setModal('platform')
+  }
+
+  const savePlatform = async (data: Partial<Platform>) => {
+    const slug = data.slug?.trim().toLowerCase() ?? ''
+    const name = data.name?.trim() ?? ''
+    if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      alert('Enter a platform name and a lowercase slug using letters, numbers, and hyphens.')
+      return
+    }
+
+    const websiteUrl = data.website_url?.trim() || null
+    if (websiteUrl && !/^https?:\/\//i.test(websiteUrl)) {
+      alert('Website URL must start with http:// or https://.')
+      return
+    }
+
+    const payload = {
+      slug,
+      name,
+      description: data.description?.trim() || null,
+      website_url: websiteUrl,
+      maiupdate_url: data.maiupdate_url?.trim() || null,
+      enabled: data.enabled ?? true,
+    }
+    const result = data.id
+      ? await supabase.from('platforms').update(payload).eq('id', data.id)
+      : await supabase.from('platforms').insert(payload)
+    if (result.error) {
+      alert(`Could not save platform: ${result.error.message}`)
+      return
+    }
+    await logAudit(data.id ? 'PLATFORM_UPDATED' : 'PLATFORM_CREATED', data.id ?? slug, 'OK')
+    setModal(null)
+    setPlatformDraft(null)
+    load()
   }
 
   const saveApp = async (data: Partial<PlatformApp>) => {
@@ -126,7 +175,11 @@ export function CeoAppUpdates() {
 
   const saveUrl = async (url: string) => {
     if (!editPlatform) return
-    await supabase.from('platforms').update({ maiupdate_url: url }).eq('id', editPlatform.id)
+    const { error } = await supabase.from('platforms').update({ maiupdate_url: url.trim() || null }).eq('id', editPlatform.id)
+    if (error) {
+      alert(`Could not save MAIUPDATE URL: ${error.message}`)
+      return
+    }
     setModal(null); setEditPlatform(null); load()
   }
 
@@ -221,6 +274,17 @@ export function CeoAppUpdates() {
     load()
   }
 
+  const removePlatform = async (platform: Platform) => {
+    if (!confirm(`Delete ${platform.name}? This also permanently deletes its uploaded apps and updates.`)) return
+    const { error } = await supabase.from('platforms').delete().eq('id', platform.id)
+    if (error) {
+      alert(`Could not delete platform: ${error.message}`)
+      return
+    }
+    await logAudit('PLATFORM_DELETED', platform.id, 'OK')
+    load()
+  }
+
   const logAudit = async (action: string, target: string, result: string) => {
     try {
       await supabase.from('audit_logs').insert({
@@ -244,6 +308,7 @@ export function CeoAppUpdates() {
           </p>
         </div>
         <div className="flex gap-2">
+          <button className="btn-ghost" onClick={() => openPlatformModal()}><Plus size={16} /> Add platform</button>
           <button className="btn-ghost" onClick={() => openAppModal()}><Plus size={16} /> Upload app</button>
           <button className="btn-ghost" onClick={() => openUpdateModal()}><Plus size={16} /> Add update</button>
         </div>
@@ -260,6 +325,11 @@ export function CeoAppUpdates() {
                 <div>
                   <div className="font-medium">{p.name}</div>
                   <div className="text-xs text-muted">{p.slug}</div>
+                  {p.website_url && (
+                    <a className="text-xs text-primary hover:underline" href={p.website_url} target="_blank" rel="noreferrer">
+                      {p.website_url}
+                    </a>
+                  )}
                   {p.last_sync_at && <div className="text-xs text-muted mt-0.5">Last synced {format(new Date(p.last_sync_at), 'PPpp')}</div>}
                 </div>
               </div>
@@ -271,6 +341,12 @@ export function CeoAppUpdates() {
                 )}
                 <button className="btn-ghost text-xs" onClick={() => openUrlModal(p)} title="Edit MAIUPDATE source URL">
                   <Edit3 size={12} /> URL
+                </button>
+                <button className="btn-ghost text-xs" onClick={() => openPlatformModal(p)} title="Edit platform">
+                  <Edit3 size={12} /> Edit
+                </button>
+                <button className="btn-ghost text-xs text-err" onClick={() => removePlatform(p)} title="Delete platform and its apps and updates">
+                  <Trash2 size={12} /> Delete
                 </button>
               </div>
             </div>
@@ -367,12 +443,47 @@ export function CeoAppUpdates() {
             <AppForm app={editApp} platforms={platforms} onSave={saveApp} onCancel={() => { setModal(null); setEditApp(null) }} />
           ) : modal === 'update' && editUpdate ? (
             <UpdateForm update={editUpdate} platforms={platforms} apps={apps} onSave={saveUpdate} onCancel={() => { setModal(null); setEditUpdate(null) }} />
+          ) : modal === 'platform' && platformDraft ? (
+            <PlatformForm platform={platformDraft} onSave={savePlatform} onCancel={() => { setModal(null); setPlatformDraft(null) }} />
           ) : modal === 'url' && editPlatform ? (
             <UrlForm platform={editPlatform} onSave={saveUrl} onCancel={() => { setModal(null); setEditPlatform(null) }} />
           ) : null}
         </div>
       )}
     </div>
+  )
+}
+
+function PlatformForm({ platform, onSave, onCancel }: {
+  platform: Partial<Platform>
+  onSave: (data: Partial<Platform>) => void
+  onCancel: () => void
+}) {
+  const [local, setLocal] = useState(platform)
+  const update = (key: keyof Platform, value: string | boolean) => setLocal((prev) => ({ ...prev, [key]: value }))
+  return (
+    <Card className="w-full max-w-2xl">
+      <div className="flex items-center justify-between">
+        <H3>{local.id ? 'Edit platform' : 'Add platform'}</H3>
+        <button className="p-2 rounded-md hover:bg-white/5" onClick={onCancel}><X size={16} /></button>
+      </div>
+      <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div><label className="label">Platform name</label><input className="input" value={local.name ?? ''} onChange={(e) => update('name', e.target.value)} /></div>
+        <div><label className="label">Slug</label><input className="input" value={local.slug ?? ''} onChange={(e) => update('slug', e.target.value)} placeholder="ugovyral" /></div>
+        <div className="md:col-span-2"><label className="label">Website URL</label><input className="input" type="url" value={local.website_url ?? ''} onChange={(e) => update('website_url', e.target.value)} placeholder="https://ugovyral.cloud" /></div>
+        <div className="md:col-span-2"><label className="label">MAIUPDATE.json URL (optional)</label><input className="input font-mono text-xs" type="url" value={local.maiupdate_url ?? ''} onChange={(e) => update('maiupdate_url', e.target.value)} placeholder="https://raw.githubusercontent.com/Org/Repo/main/MAIUPDATE.json" /></div>
+        <div className="md:col-span-2"><label className="label">Description</label><textarea className="input" rows={3} value={local.description ?? ''} onChange={(e) => update('description', e.target.value)} /></div>
+        <div><label className="label">Enabled</label>
+          <select className="input" value={String(local.enabled ?? true)} onChange={(e) => update('enabled', e.target.value === 'true')}>
+            <option value="true">Yes</option><option value="false">No</option>
+          </select>
+        </div>
+      </div>
+      <div className="mt-5 flex gap-2 justify-end">
+        <button className="btn-ghost" onClick={onCancel}>Cancel</button>
+        <button className="btn-primary" onClick={() => onSave(local)}>Save platform</button>
+      </div>
+    </Card>
   )
 }
 

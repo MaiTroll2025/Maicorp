@@ -1666,6 +1666,7 @@ delete from public.users where role = 'CEO';
 -- 019 App Updates: MAIUPDATE-driven platform apps + app updates
 alter table public.platforms add column if not exists maiupdate_url text;
 alter table public.platforms add column if not exists last_sync_at timestamptz;
+alter table public.platforms add column if not exists website_url text;
 
 insert into public.platforms(slug, name, description, enabled, monitoring_enabled, analytics_enabled, maiupdate_url, created_at, updated_at) values
   ('maicorp', 'MAI Corp', 'The MAI Corp corporate headquarters platform.', true, true, true,
@@ -1682,6 +1683,10 @@ on conflict (slug) do update set
   name = excluded.name, description = excluded.description, enabled = excluded.enabled,
   monitoring_enabled = excluded.monitoring_enabled, analytics_enabled = excluded.analytics_enabled,
   maiupdate_url = excluded.maiupdate_url;
+
+update public.platforms
+set website_url = 'https://www.ugovyral.cloud'
+where slug = 'ugovyral';
 
 create table if not exists public.platform_apps (
   id uuid primary key default gen_random_uuid(),

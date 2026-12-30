@@ -60,7 +60,7 @@ export const EXPECTED_TABLES: SchemaExpectation[] = [
   { table: 'bug_reports', columns: ['id', 'severity', 'status', 'title', 'error_type', 'fingerprint', 'occurrence_count', 'route'] },
   { table: 'universal_blocker_events', columns: ['id', 'action', 'actor_id', 'reason', 'created_at'] },
   { table: 'schema_migrations', columns: ['id', 'name', 'checksum', 'status', 'applied_at'] },
-  { table: 'platforms', columns: ['id', 'slug', 'name', 'description', 'enabled', 'monitoring_enabled', 'analytics_enabled', 'analytics_config', 'maiupdate_url', 'last_sync_at', 'last_check_at', 'last_status', 'created_at', 'updated_at'] },
+  { table: 'platforms', columns: ['id', 'slug', 'name', 'description', 'website_url', 'enabled', 'monitoring_enabled', 'analytics_enabled', 'analytics_config', 'maiupdate_url', 'last_sync_at', 'last_check_at', 'last_status', 'created_at', 'updated_at'] },
   { table: 'platform_apps', columns: ['id', 'platform_id', 'name', 'version', 'build_number', 'download_url', 'file_size', 'icon_url', 'description', 'app_status', 'release_time', 'is_latest', 'created_by', 'created_at', 'updated_at'] },
   { table: 'app_updates', columns: ['id', 'platform_id', 'app_id', 'version', 'title', 'description', 'release_notes', 'release_time', 'download_url', 'file_size', 'icon_url', 'is_featured', 'update_type', 'status', 'published_at', 'created_by', 'synced_from_maiupdate', 'created_at', 'updated_at'] },
   { table: 'companies', columns: ['id', 'slug', 'name', 'tagline', 'description', 'logo_url', 'hero_url', 'website', 'play_url', 'store_url', 'status', 'featured', 'sort_order', 'category', 'launch_date'] },
