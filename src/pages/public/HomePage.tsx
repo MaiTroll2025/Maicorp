@@ -8,8 +8,8 @@ import { ArrowRight, Shield, Cpu, Users, Sparkles, LockKeyhole } from 'lucide-re
 const PLATFORM_INTENTS = [
   ['Automotive and auto repair', 'Otach', '/companies/otach'],
   ['Delivery and driver work', 'Udryve', '/companies/udryve'],
-  ['Broadcasting and streaming', 'MaiTroll', '/companies/maitroll'],
-  ['Social media and creators', 'MaiTroll', '/companies/maitroll'],
+  ['Broadcasting and streaming', 'uGoVyral', '/companies/ugovyral'],
+  ['Social media and creators', 'uGoVyral', '/companies/ugovyral'],
   ['Local services and contractors', 'MAI Dash', '/companies/mai-dash'],
 ] as const
 
@@ -34,7 +34,7 @@ interface Company {
 }
 
 const COMPANY_SUMMARIES: Record<string, string> = {
-  maitroll: 'Social entertainment platform for live interaction, creators, and community.',
+  ugovyral: 'Social entertainment platform for live interaction, creators, and community.',
   otach: 'Smarter vehicle ownership through diagnostics, education, and cost transparency.',
   udryve: 'Next-generation driver platform for earning through the MAI Corp ecosystem.',
   'mai-dash': 'Connect. Service. Get it done.',

@@ -13,8 +13,8 @@ export function Section({ children, className, id }: { children: ReactNode; clas
   )
 }
 
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={clsx('metal-card rounded-2xl p-6', className)}>{children}</div>
+export function Card({ children, className, onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
+  return <div onClick={onClick} className={clsx('metal-card rounded-2xl p-6', className)}>{children}</div>
 }
 
 export function GlassCard({ children, className }: { children: ReactNode; className?: string }) {

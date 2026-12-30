@@ -29,7 +29,7 @@ insert into public.products(slug, name, category, description, price_cents, curr
    'AVAILABLE', true, 40, '4–5 weeks', true, 15),
 
   ('broadcasting-streaming',      'Broadcasting & Streaming',      'INDUSTRY_VERTICALS',
-   'Multi-stream ingest, viewer analytics, real-time chat, presence, creator monetization, recording library, and premium moderation — built on MaiTroll-grade architecture.',
+    'Multi-stream ingest, viewer analytics, real-time chat, presence, creator monetization, recording library, and premium moderation — built on uGoVyral-grade architecture.',
    349900, 'USD',
    '["Multi-stream ingest","Viewer analytics","Real-time chat","Presence","Creator monetization","Recording library","RTMP / WebRTC","Tipping & gifts","Moderation","Branded overlays"]'::jsonb,
    'AVAILABLE', true, 50, '6–8 weeks', true, 15),

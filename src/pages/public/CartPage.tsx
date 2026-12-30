@@ -5,6 +5,7 @@ import { PLAN_DETAILS } from '@/lib/planDetails'
 import { fmtPrice } from '../public/StoreIndexPage'
 import { useAuth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
+import { sendOrderCreatedAlert } from '@/lib/orderAlerts'
 import { Trash2, ArrowRight, ShieldCheck, Server, Info, Check, X } from 'lucide-react'
 
 const SUPABASE_PRO_MONTHLY_CENTS = 2500
@@ -40,6 +41,7 @@ export function CartPage() {
         infrastructure_acknowledged_at: ack ? new Date().toISOString() : null,
       }).select('id').single()
       if (error || !order) { alert(error?.message ?? 'Order failed'); return }
+      await sendOrderCreatedAlert(order.id)
       nav(`/checkout/${order.id}`)
       return
     }

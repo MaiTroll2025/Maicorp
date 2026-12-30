@@ -72,7 +72,7 @@ insert into public.products(slug, name, category, description, price_cents, curr
 
   -- $499 - broadcast platform
   ('broadcast-platform', 'Broadcast Platform', 'INDUSTRY_VERTICALS',
-   'A premium live-broadcast platform with multi-stream ingest, viewer analytics, real-time chat, presence, and creator monetization. Built on the MaiTroll-grade architecture.',
+   'A premium live-broadcast platform with multi-stream ingest, viewer analytics, real-time chat, presence, and creator monetization. Built on the uGoVyral-grade architecture.',
    49900, 'USD',
    '["Multi-stream ingest","Viewer analytics","Real-time chat","Presence","Creator monetization","Recording library","RTMP / WebRTC support","Tipping & gifts","Moderation","Branded overlays"]'::jsonb,
    'AVAILABLE', true, 5, '6–8 weeks', true),

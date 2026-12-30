@@ -9,14 +9,14 @@ import { SITE_URL } from '@/config/seo'
 
 interface Company { id: string; slug: string; name: string; tagline: string | null; description: string | null; status: string; website: string | null; play_url: string | null; store_url: string | null; category?: string | null }
 
-const MAITROLL_WEBSITE = 'https://www.maitroll.com'
-const MAITROLL_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.maitroll.app&hl=en_US'
+const UGOVYRAL_WEBSITE = 'https://www.ugovyral.cloud'
+const UGOVYRAL_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.ugovyral.app'
 
 const COPY: Record<string, { headline: string; body: string[]; bullets?: string[] }> = {
-  maitroll: {
+  ugovyral: {
     headline: 'LIVE. INTERACT. TROLL.',
     body: [
-      'MaiTroll is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.',
+      'uGoVyral is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.',
       'Built for the next generation of creators, broadcasters, and communities.',
     ],
     bullets: ['Live broadcasting', 'Creator economy', 'Community & interaction', 'Entertainment-first UX'],
@@ -60,10 +60,10 @@ export function CompanyDetailPage() {
   if (loading) return <Container className="py-20 text-muted">Loading…</Container>
   if (!company) return <Navigate to="/companies" replace />
   const copy = COPY[company.slug] ?? { headline: cleanText(company.tagline) ?? company.name, body: [cleanText(company.description) ?? ''] }
-  const website = company.slug === 'maitroll' ? (company.website ?? MAITROLL_WEBSITE) : company.website
-  const playUrl = company.slug === 'maitroll' ? (company.play_url ?? MAITROLL_PLAY_URL) : company.play_url
+  const website = company.slug === 'ugovyral' ? (company.website ?? UGOVYRAL_WEBSITE) : company.website
+  const playUrl = company.slug === 'ugovyral' ? (company.play_url ?? UGOVYRAL_PLAY_URL) : company.play_url
   const description = cleanText(company.description) ?? `${company.name} is a public MAI Corp platform.`
-  const isApp = ['maitroll', 'otach', 'udryve', 'mai-dash'].includes(company.slug)
+  const isApp = ['ugovyral', 'otach', 'udryve', 'mai-dash'].includes(company.slug)
 
   return (
     <>

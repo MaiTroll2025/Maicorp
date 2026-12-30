@@ -1287,8 +1287,8 @@ insert into public.departments(name, description) values
 on conflict (name) do nothing;
 
 insert into public.companies(slug, name, tagline, description, status, featured, sort_order, category, launch_date, website, play_url, store_url) values
-  ('maitroll', 'MaiTroll', 'LIVE. INTERACT. TROLL.',
-   'MaiTroll is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.',
+  ('ugovyral', 'uGoVyral', 'LIVE. INTERACT. TROLL.',
+   'uGoVyral is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.',
    'LIVE', true, 10, 'ENTERTAINMENT', null, null, null, null),
   ('otach', 'Otach', 'Understand your vehicle. Save money. Drive smarter.',
    'Otach is positioned as a step-by-step OBD-II diagnostic and education companion designed to help drivers understand what is happening with their vehicle, learn how repairs work, save money where possible, and avoid being taken advantage of by dishonest or unnecessarily expensive mechanics and dealerships.',
@@ -1482,7 +1482,7 @@ insert into public.products(slug, name, category, description, price_cents, curr
 
   -- $499 - broadcast platform
   ('broadcast-platform', 'Broadcast Platform', 'INDUSTRY_VERTICALS',
-   'A premium live-broadcast platform with multi-stream ingest, viewer analytics, real-time chat, presence, and creator monetization. Built on the MaiTroll-grade architecture.',
+   'A premium live-broadcast platform with multi-stream ingest, viewer analytics, real-time chat, presence, and creator monetization. Built on the uGoVyral-grade architecture.',
    49900, 'USD',
    '["Multi-stream ingest","Viewer analytics","Real-time chat","Presence","Creator monetization","Recording library","RTMP / WebRTC support","Tipping & gifts","Moderation","Branded overlays"]'::jsonb,
    'AVAILABLE', true, 5, '6-8 weeks', true),
@@ -1589,7 +1589,7 @@ insert into public.products(slug, name, category, description, price_cents, curr
    'AVAILABLE', true, 40, '4-5 weeks', true, 15),
 
   ('broadcasting-streaming',      'Broadcasting & Streaming',      'INDUSTRY_VERTICALS',
-   'Multi-stream ingest, viewer analytics, real-time chat, presence, creator monetization, recording library, and premium moderation - built on MaiTroll-grade architecture.',
+    'Multi-stream ingest, viewer analytics, real-time chat, presence, creator monetization, recording library, and premium moderation - built on uGoVyral-grade architecture.',
    349900, 'USD',
    '["Multi-stream ingest","Viewer analytics","Real-time chat","Presence","Creator monetization","Recording library","RTMP / WebRTC","Tipping & gifts","Moderation","Branded overlays"]'::jsonb,
    'AVAILABLE', true, 50, '6-8 weeks', true, 15),
@@ -1670,7 +1670,7 @@ alter table public.platforms add column if not exists last_sync_at timestamptz;
 insert into public.platforms(slug, name, description, enabled, monitoring_enabled, analytics_enabled, maiupdate_url, created_at, updated_at) values
   ('maicorp', 'MAI Corp', 'The MAI Corp corporate headquarters platform.', true, true, true,
    'https://raw.githubusercontent.com/MaiTroll2025/MAI-Corp/main/MAIUPDATE.json', now(), now()),
-  ('maitroll', 'MaiTroll', 'MaiTroll is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.', true, true, true,
+  ('ugovyral', 'uGoVyral', 'uGoVyral is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.', true, true, true,
    'https://raw.githubusercontent.com/MaiTroll2025/MaiTroll/main/MAIUPDATE.json', now(), now()),
   ('otach', 'Otach', 'Otach is an OBD-II diagnostic and education companion designed to help drivers understand and repair their vehicle.', true, true, true,
    'https://raw.githubusercontent.com/MaiTroll2025/Otach/main/MAIUPDATE.json', now(), now()),

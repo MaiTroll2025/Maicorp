@@ -13,7 +13,7 @@ function loadEnvFile(file: string) {
 
 let supabaseUrl: string | undefined
 let anonKey: string | undefined
-const publicRoutes = ['/', '/about', '/companies', '/future', '/studio', '/store', '/app-updates', '/support', '/contact']
+const publicRoutes = ['/', '/about', '/companies', '/future', '/studio', '/store', '/app-updates', '/support', '/contact', '/locations', '/locations/amarillo-tx']
 const sitemapLimit = 45000
 
 type Entity = { slug: string; updated_at?: string | null; status?: string; featured?: boolean }

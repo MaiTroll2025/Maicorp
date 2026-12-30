@@ -17,6 +17,8 @@ const NAV = [
   { to: '/future', label: 'Future' },
   { to: '/support', label: 'Support' },
   { to: '/contact', label: 'Contact' },
+  { to: '/locations', label: 'Locations' },
+  { to: '/opportunities', label: 'MAI Opportunities', highlight: true },
 ]
 
 export function SiteHeader() {
@@ -25,7 +27,7 @@ export function SiteHeader() {
   const cartCount = useCart((s) => s.count())
   const navigate = useNavigate()
   const loc = useLocation()
-  const isCeo = user?.role === 'CEO' && user.email.toLowerCase() === 'ceo@maitroll.com'
+  const isCeo = user?.role === 'CEO' && user.email.toLowerCase() === 'ceo@ugovyral.cloud'
 
   useEffect(() => {
     setOpen(false)
@@ -67,7 +69,9 @@ export function SiteHeader() {
               className={({ isActive }) =>
                 clsx(
                   'px-3 py-2 text-sm rounded-md transition-colors',
-                  isActive ? 'text-hi bg-white/5' : 'text-muted hover:text-hi hover:bg-white/5',
+                  n.highlight
+                    ? 'text-hi font-medium bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30'
+                    : isActive ? 'text-hi bg-white/5' : 'text-muted hover:text-hi hover:bg-white/5',
                 )
               }
             >
@@ -131,7 +135,9 @@ export function SiteHeader() {
                 className={({ isActive }) =>
                   clsx(
                     'px-3 py-2.5 text-sm rounded-md transition-colors',
-                    isActive ? 'text-hi bg-white/5' : 'text-muted hover:text-hi hover:bg-white/5',
+                    n.highlight
+                      ? 'text-hi font-medium bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30'
+                      : isActive ? 'text-hi bg-white/5' : 'text-muted hover:text-hi hover:bg-white/5',
                   )
                 }
               >
@@ -169,7 +175,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const { user } = useAuth()
-  const isCeo = user?.role === 'CEO' && user.email.toLowerCase() === 'ceo@maitroll.com'
+  const isCeo = user?.role === 'CEO' && user.email.toLowerCase() === 'ceo@ugovyral.cloud'
 
   return (
     <footer className="border-t border-line/40 mt-20">
@@ -190,6 +196,7 @@ export function SiteFooter() {
               ['Companies', '/companies'],
               ['Future', '/future'],
               ['Contact', '/contact'],
+              ['Locations', '/locations'],
             ]} />
         </div>
         <div>

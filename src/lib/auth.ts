@@ -35,13 +35,11 @@ export const useAuth = create<AuthState>((set, get) => ({
       set({ user: u })
     })
 
-    // realtime channel for account revocation
     subscribeAccessRevocation((payload) => {
       if (!payload?.user_id) return
       if (get().user?.id === payload.user_id) {
         set({ user: null })
         supabase.auth.signOut().catch(() => {})
-        // Hard navigation ensures caches drop
         window.location.assign('/login?msg=revoked')
       }
     })
@@ -110,6 +108,15 @@ export async function redirectForRole(user: SessionUser | null) {
       return '/employee'
     case 'CUSTOMER':
       return '/account'
+    case 'ENTREPRENEUR':
+      return '/opportunities/dashboard'
+    case 'NONPROFIT_ADMIN':
+    case 'NONPROFIT_STAFF':
+      return '/opportunities/admin'
+    case 'PARTNER':
+      return '/opportunities/partners'
+    case 'VOLUNTEER':
+      return '/opportunities/volunteer'
     default:
       return '/'
   }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Container, H1, H3, Card, Eyebrow, Chip } from '@/components/ui'
 import { supabase } from '@/lib/supabase'
+import { sendOrderCreatedAlert } from '@/lib/orderAlerts'
 import { useAuth } from '@/lib/auth'
 import { useCart, managementMonthlyCents, type InfrastructureResponsibility, type ManagementPlan } from '@/lib/cart'
 import { PLAN_DETAILS } from '@/lib/planDetails'
@@ -55,6 +56,7 @@ const { user } = useAuth()
       infrastructure_acknowledged_at: requiresAcknowledgement ? new Date().toISOString() : null,
     }).select('id').single()
     if (error || !data) { alert(error?.message ?? 'Could not create order'); return }
+    await sendOrderCreatedAlert(data.id)
     nav(`/checkout/${data.id}`)
   }
 

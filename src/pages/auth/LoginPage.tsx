@@ -57,6 +57,7 @@ export function LoginPage() {
             <button className="btn-primary w-full justify-center" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
           </form>
           <div className="mt-5 text-sm text-muted flex justify-between">
+            <Link to="/login?msg=reset" className="hover:text-hi">Forgot password?</Link>
             <Link to="/signup" className="hover:text-hi">Create account</Link>
           </div>
         </Card>

@@ -11,7 +11,7 @@ export function AboutPage() {
           <Eyebrow>About</Eyebrow>
           <H1 className="mt-3 chrome-text">A premium technology corporation.</H1>
           <p className="mt-5 max-w-3xl text-lg text-muted leading-relaxed">
-            MAI Corp is the parent organization operating a portfolio of products and platforms — including MaiTroll,
+            MAI Corp is the parent organization operating a portfolio of products and platforms — including uGoVyral,
             Otach, Udryve, and MAI Dash. Each platform is built with the same conviction: technology should empower people,
             not extract from them.
           </p>

@@ -20,7 +20,7 @@ alter table public.platforms add column if not exists last_sync_at timestamptz;
 insert into public.platforms(slug, name, description, enabled, monitoring_enabled, analytics_enabled, maiupdate_url, created_at, updated_at) values
   ('maicorp', 'MAI Corp', 'The MAI Corp corporate headquarters platform.', true, true, true,
    'https://raw.githubusercontent.com/MaiTroll2025/MAI-Corp/main/MAIUPDATE.json', now(), now()),
-  ('maitroll', 'MaiTroll', 'MaiTroll is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.', true, true, true,
+  ('ugovyral', 'uGoVyral', 'uGoVyral is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.', true, true, true,
    'https://raw.githubusercontent.com/MaiTroll2025/MaiTroll/main/MAIUPDATE.json', now(), now()),
   ('otach', 'Otach', 'Otach is an OBD-II diagnostic and education companion designed to help drivers understand and repair their vehicle.', true, true, true,
    'https://raw.githubusercontent.com/MaiTroll2025/Otach/main/MAIUPDATE.json', now(), now()),

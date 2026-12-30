@@ -1,4 +1,4 @@
-export type Role = 'CEO' | 'HR_MANAGER' | 'EMPLOYEE' | 'CUSTOMER' | 'PUBLIC'
+export type Role = 'CEO' | 'HR_MANAGER' | 'EMPLOYEE' | 'CUSTOMER' | 'PUBLIC' | 'ENTREPRENEUR' | 'NONPROFIT_ADMIN' | 'NONPROFIT_STAFF' | 'PARTNER' | 'VOLUNTEER'
 
 export type EmploymentStatus = 'ACTIVE' | 'ON_LEAVE' | 'SUSPENDED' | 'TERMINATED' | 'INACTIVE'
 export type AccountStatus = 'ACTIVE' | 'DISABLED' | 'PENDING' | 'TERMINATED'

@@ -13,8 +13,8 @@ insert into public.departments(name, description) values
 on conflict (name) do nothing;
 
 insert into public.companies(slug, name, tagline, description, status, featured, sort_order, category, launch_date, website, play_url, store_url) values
-  ('maitroll', 'MaiTroll', 'LIVE. INTERACT. TROLL.',
-   'MaiTroll is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.',
+  ('ugovyral', 'uGoVyral', 'LIVE. INTERACT. TROLL.',
+   'uGoVyral is a social / live entertainment platform designed around interaction, community, creators, broadcasting, and entertainment.',
    'LIVE', true, 10, 'ENTERTAINMENT', null, null, null, null),
   ('otach', 'Otach', 'Understand your vehicle. Save money. Drive smarter.',
    'Otach is positioned as a step-by-step OBD-II diagnostic and education companion designed to help drivers understand what is happening with their vehicle, learn how repairs work, save money where possible, and avoid being taken advantage of by dishonest or unnecessarily expensive mechanics and dealerships.',
